@@ -65,6 +65,7 @@
               {{ jackett_container_network }}
           register: jackett_network_deletion_result
           changed_when: jackett_container_network in jackett_network_deletion_result.stdout
+          failed_when: jackett_network_deletion_result.rc != 0 and 'not found' not in jackett_network_deletion_result.stderr
 
 - name: Check existence of Jackett local data path
   ansible.builtin.stat:
