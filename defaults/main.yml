@@ -18,7 +18,7 @@ jackett_data_path: "{{ jackett_base_path }}/data"
 
 # renovate: datasource=docker depName=ghcr.io/linuxserver/jackett versioning=semver
 jackett_version: 0.25.57
-jackett_arch: amd64
+jackett_architecture: amd64
 
 jackett_uid: ""
 jackett_gid: ""
