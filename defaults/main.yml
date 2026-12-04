@@ -39,6 +39,12 @@ jackett_container_image_registry_prefix: "{{ jackett_container_image_registry_pr
 jackett_container_image_registry_prefix_upstream: "{{ jackett_container_image_registry_prefix_upstream_default }}"
 jackett_container_image_registry_prefix_upstream_default: ghcr.io/
 
+jackett_container_image_self_build: false
+jackett_container_image_self_build_name: "linuxserver/docker-jackett:{{ jackett_container_image_self_build_repo_version }}"
+jackett_container_image_self_build_repo: "https://github.com/linuxserver/docker-jackett.git"
+jackett_container_image_self_build_repo_version: master
+jackett_container_image_self_build_src_files_path: "{{ jackett_base_path }}/docker-src"
+
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 jackett_container_network: "{{ jackett_identifier }}"
 
