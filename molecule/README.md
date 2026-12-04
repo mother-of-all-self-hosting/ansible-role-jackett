@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -52,6 +52,10 @@ Tests a standard Jackett installation, and checks that the role's configuration 
 The scenario deliberately configures the role with values nothing else would produce - uid/gid `1717`, the timezone `Asia/Tokyo`, the hostname `jackett.molecule.local`, an extra read-only bind mount, an extra label and an extra container argument - and then looks for each of them on the running container.
 
 Check the comments on [`molecule/default/verify.yml`](molecule/default/verify.yml) for details about what to be verified.
+
+### `default-stale-container`
+
+Tests that Jackett is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
