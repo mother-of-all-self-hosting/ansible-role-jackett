@@ -80,7 +80,7 @@
     - name: Ensure Jackett container image is built
       community.docker.docker_image_build:
         name: "{{ jackett_container_image_self_build_name }}"
-        dockerfile: Dockerfile
+        dockerfile: "{{ jackett_container_image_self_build_dockerfile }}"
         path: "{{ jackett_container_image_self_build_src_files_path }}"
         pull: true
         rebuild: "{{ 'always' if jackett_git_pull_results.changed | bool else 'never' }}"
