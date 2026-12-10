@@ -125,5 +125,5 @@
 - name: Run the default scenario's Jackett verification after the restart
   ansible.builtin.import_playbook: ../default/verify.yml
   vars:
-    jackett_expected_timezone: Europe/Sofia
-    jackett_expected_timezone_abbreviation: EET
+    jackett_verify_timezone: Europe/Sofia
+    jackett_verify_timezone_abbreviation: EET

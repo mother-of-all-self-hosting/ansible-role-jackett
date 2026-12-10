@@ -15,11 +15,11 @@
     # here rather than read back out of the inventory, so that a verify run
     # compares the running container against something stated, not against
     # whatever the scenario happens to say at the time.
-    jackett_expected_uid: 1717
-    jackett_expected_gid: 1717
-    jackett_expected_hostname: jackett.molecule.local
-    jackett_expected_timezone: Asia/Tokyo
-    jackett_expected_timezone_abbreviation: JST
+    jackett_verify_uid: 1717
+    jackett_verify_gid: 1717
+    jackett_verify_hostname: jackett.molecule.local
+    jackett_verify_timezone: Asia/Tokyo
+    jackett_verify_timezone_abbreviation: JST
 
     jackett_verify_units:
       - jackett.service
@@ -162,9 +162,9 @@
         - name: Assert that the role's uid and gid reached the container
           ansible.builtin.assert:
             that:
-              - jackett_container.Config.User == (jackett_expected_uid | string) ~ ':' ~ (jackett_expected_gid | string)
-              - ('PUID=' ~ jackett_expected_uid) in jackett_container.Config.Env
-              - ('PGID=' ~ jackett_expected_gid) in jackett_container.Config.Env
+              - jackett_container.Config.User == (jackett_verify_uid | string) ~ ':' ~ (jackett_verify_gid | string)
+              - ('PUID=' ~ jackett_verify_uid) in jackett_container.Config.Env
+              - ('PGID=' ~ jackett_verify_gid) in jackett_container.Config.Env
             fail_msg: >-
               The container runs as {{ jackett_container.Config.User }}
               with {{ jackett_container.Config.Env | select('match', 'P[UG]ID=') | list }}
@@ -173,9 +173,9 @@
         - name: Assert that the role's timezone reached the container environment
           ansible.builtin.assert:
             that:
-              - ('TZ=' ~ jackett_expected_timezone) in jackett_container.Config.Env
-            fail_msg: "templates/env.j2 did not put TZ={{ jackett_expected_timezone }} on the container"
-            success_msg: "The container environment carries TZ={{ jackett_expected_timezone }}"
+              - ('TZ=' ~ jackett_verify_timezone) in jackett_container.Config.Env
+            fail_msg: "templates/env.j2 did not put TZ={{ jackett_verify_timezone }} on the container"
+            success_msg: "The container environment carries TZ={{ jackett_verify_timezone }}"
 
         - name: Assert that the container image is the pinned version
           ansible.builtin.assert:
@@ -203,10 +203,10 @@
           ansible.builtin.assert:
             that:
               - jackett_container.Config.Labels['traefik.enable'] == 'true'
-              - jackett_container.Config.Labels['traefik.http.routers.jackett.rule'] == 'Host(`' ~ jackett_expected_hostname ~ '`)'
+              - jackett_container.Config.Labels['traefik.http.routers.jackett.rule'] == 'Host(`' ~ jackett_verify_hostname ~ '`)'
               - jackett_container.Config.Labels['traefik.http.services.jackett.loadbalancer.server.port'] == '9117'
             fail_msg: "The Traefik labels are not what templates/labels.j2 should have produced: {{ jackett_container.Config.Labels }}"
-            success_msg: "The Traefik labels route {{ jackett_expected_hostname }} to port 9117"
+            success_msg: "The Traefik labels route {{ jackett_verify_hostname }} to port 9117"
 
         - name: Assert that the additional labels and extra arguments reached the container
           ansible.builtin.assert:
@@ -232,13 +232,13 @@
         - name: Assert that the Jackett process runs in the role's timezone, as the role's user
           ansible.builtin.assert:
             that:
-              - jackett_process_identity.stdout_lines[0] == jackett_expected_timezone_abbreviation
-              - jackett_process_identity.stdout_lines[1] == jackett_expected_uid | string
-              - jackett_process_identity.stdout_lines[2] == jackett_expected_gid | string
+              - jackett_process_identity.stdout_lines[0] == jackett_verify_timezone_abbreviation
+              - jackett_process_identity.stdout_lines[1] == jackett_verify_uid | string
+              - jackett_process_identity.stdout_lines[2] == jackett_verify_gid | string
             fail_msg: >-
               The container reports zone/uid/gid {{ jackett_process_identity.stdout_lines }},
-              expected [{{ jackett_expected_timezone_abbreviation }},
-              {{ jackett_expected_uid }}, {{ jackett_expected_gid }}]
+              expected [{{ jackett_verify_timezone_abbreviation }},
+              {{ jackett_verify_uid }}, {{ jackett_verify_gid }}]
             success_msg: >-
               The Jackett process runs in {{ jackett_process_identity.stdout_lines[0] }}
               as {{ jackett_process_identity.stdout_lines[1] }}:{{ jackett_process_identity.stdout_lines[2] }}
