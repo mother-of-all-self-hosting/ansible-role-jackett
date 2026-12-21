@@ -17,6 +17,8 @@
     - { "old": "jackett_container_additional_environment_variables", "new": "jackett_environment_variables_additional_variables" }
     - { "old": "jackett_container_http_bind_port", "new": "jackett_container_http_host_bind_port" }
     - { "old": "jackett_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "jackett_http_header_xss_protection", "new": "<removed> (deprecated; use jackett_http_header_content_security_policy instead)" }
+    - { "old": "jackett_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Jackett settings not defined
   ansible.builtin.fail:
